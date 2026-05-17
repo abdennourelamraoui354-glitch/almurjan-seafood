@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Murjan Seafood — المطعم | جدة</title>
+<meta name="description" content="مأكولات بحرية طازجة في جدة — فرع المرجان وأبورق الرغامة. Fresh seafood in Jeddah.">
+<meta property="og:title" content="Al Murjan Seafood — Jeddah">
+<meta property="og:description" content="Hand-pick your catch, choose your cooking style — authentic Saudi hospitality by the Red Sea.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=El+Messiri:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --abyss: #061018;
+  --deep: #0c2330;
+  --teal: #1a6b72;
+  --foam: #a8e6e9;
+  --pearl: #f4f2ec;
+  --gold: #d4af67;
+  --gold-soft: rgba(212, 175, 103, 0.35);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'El Messiri', 'Outfit', system-ui, sans-serif;
+  background: var(--abyss);
+  color: var(--pearl);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+body.en-active { direction: ltr; font-family: 'Outfit', 'El Messiri', sans-serif; }
+body.en-active .nav-links { flex-direction: row-reverse; }
+
+/* Animated ocean glow */
+.bg-ocean {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(26, 107, 114, 0.45), transparent 55%),
+    radial-gradient(ellipse 90% 60% at 100% 60%, rgba(212, 175, 103, 0.08), transparent 45%),
+    radial-gradient(ellipse 70% 50% at 0% 80%, rgba(26, 107, 114, 0.12), transparent 40%),
+    var(--abyss);
+}
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(90deg, var(--foam) 1px, transparent 1px),
+    linear-gradient(var(--foam) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black, transparent);
+}
+
+/* Language switch — lives inside header row (fixed left overlapped RTL «Call» + EN) */
+.lang-master {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  isolation: isolate;
+  contain: layout;
+  background: linear-gradient(145deg, rgba(10, 28, 38, 0.97), rgba(6, 18, 26, 0.98));
+  border: 1px solid rgba(212, 175, 103, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+    0 10px 36px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(26, 107, 114, 0.12);
+}
+.lang-thumb {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px - 6px) / 2);
+  border-radius: 999px;
+  background: linear-gradient(165deg, rgba(212, 175, 103, 0.42) 0%, rgba(26, 107, 114, 0.38) 55%, rgba(8, 40, 48, 0.85) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.52s cubic-bezier(0.34, 1.18, 0.52, 1), box-shadow 0.35s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.lang-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+html[dir="rtl"] .lang-master[data-active="ar"] .lang-thumb {
+  transform: translateX(calc(100% + 6px));
+}
+html[dir="rtl"] .lang-master[data-active="en"] .lang-thumb {
+  transform: translateX(0);
+}
+html[dir="ltr"] .lang-master[data-active="ar"] .lang-thumb {
+  transform: translateX(0);
+}
+html[dir="ltr"] .lang-master[data-active="en"] .lang-thumb {
+  transform: translateX(calc(100% + 6px));
+}
+.lang-master.is-switching .lang-thumb::after {
+  opacity: 1;
+}
+.lang-master.is-switching .lang-thumb {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 8px 26px rgba(212, 175, 103, 0.22);
+}
+.lang-btn {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  border: none;
+  margin: 0;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  background: transparent;
+  color: rgba(244, 242, 236, 0.42);
+  transition: color 0.38s var(--ease-out), transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-btn:active {
+  transform: scale(0.97);
+}
+.lang-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.lang-master[data-active="ar"] #btn-ar,
+.lang-master[data-active="en"] #btn-en {
+  color: var(--pearl);
+}
+.lang-master[data-active="ar"] #btn-ar .lang-btn-label,
+.lang-master[data-active="en"] #btn-en .lang-btn-label {
+  background: linear-gradient(180deg, #fff 30%, var(--gold) 140%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lang-btn-label {
+  display: inline-block;
+  white-space: nowrap;
+}
+html[dir="rtl"] #btn-en .lang-btn-label {
+  letter-spacing: 0.12em;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  padding-top: max(0.85rem, env(safe-area-inset-top));
+  background: linear-gradient(180deg, rgba(6, 16, 24, 0.96), rgba(6, 16, 24, 0.72));
+  border-bottom: 1px solid var(--gold-soft);
+  backdrop-filter: blur(12px);
+}
+.header-tools {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.brand img { width: 52px; height: auto; filter: drop-shadow(0 0 12px rgba(212, 175, 103, 0.35)); }
+.brand span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  justify-content: center;
+}
+.nav-links a {
+  color: rgba(244, 242, 236, 0.82);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.cta-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  background: linear-gradient(135deg, var(--teal), #144950);
+  color: var(--pearl);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(168, 230, 233, 0.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cta-head:hover { filter: brightness(1.08); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 2.5rem) 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+  }
+}
+.hero-copy .tagline {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-soft);
+  color: var(--foam);
+  font-size: 0.78rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+.hero-copy h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.35rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, var(--pearl) 20%, var(--gold) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-copy .sub {
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 38ch;
+  margin-bottom: 1.5rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.btn-primary {
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), #b8924f);
+  color: var(--abyss);
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn-ghost {
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-soft);
+  color: var(--pearl);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(12, 35, 48, 0.5);
+}
+
+.hero-visual {
+  position: relative;
+}
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  background: radial-gradient(circle at 40% 40%, rgba(212, 175, 103, 0.15), transparent 55%);
+  z-index: 0;
+}
+.hero-visual-inner {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.hero-visual-inner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 768 / 877;
+  object-fit: cover;
+}
+.wave-cap {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 48px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath fill='%23061018' d='M0 48V24c120 16 240 16 360 8s240-24 360-32 240 8 360 16 240-8 360-16v48z'/%3E%3C/svg%3E") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem) 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat-card {
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  border-radius: 1rem;
+  background: rgba(12, 35, 48, 0.55);
+  border: 1px solid rgba(212, 175, 103, 0.15);
+}
+.stat-card strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-card span { font-size: 0.82rem; opacity: 0.78; }
+
+section {
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+}
+.section-head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.section-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--gold);
+}
+.section-head p { opacity: 0.78; margin-top: 0.35rem; max-width: 52ch; margin-inline: auto; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.menu-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: rgba(12, 35, 48, 0.65);
+  border: 1px solid rgba(168, 230, 233, 0.08);
+  transition: transform 0.35s var(--ease-out), border-color 0.35s;
+}
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-soft);
+}
+.menu-card img {
+  width: 100%;
+  aspect-ratio: 600 / 400;
+  object-fit: cover;
+  display: block;
+}
+.menu-card .meta {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.menu-card h3 { font-size: 1rem; font-weight: 600; }
+.menu-card .price {
+  color: var(--foam);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .gallery-mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.85rem;
+  }
+}
+.gallery-mosaic figure {
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  aspect-ratio: 1;
+}
+.gallery-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.gallery-mosaic figure:hover img { transform: scale(1.06); }
+
+.reviews {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+.review-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(12, 35, 48, 0.85), rgba(6, 24, 32, 0.65));
+  border: 1px solid rgba(212, 175, 103, 0.12);
+}
+.review-card .stars { color: var(--gold); letter-spacing: 0.15em; font-size: 0.85rem; margin-bottom: 0.5rem; }
+.review-card cite { font-style: normal; font-weight: 600; color: var(--foam); display: block; margin-top: 0.65rem; font-size: 0.82rem; opacity: 0.85; }
+
+.hours-grid {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.hours-grid div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  background: rgba(12, 35, 48, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.88rem;
+}
+
+.maps-grid {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+@media (min-width: 768px) { .maps-grid { grid-template-columns: 1fr 1fr; } }
+.map-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  background: rgba(12, 35, 48, 0.5);
+}
+.map-card h3 {
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(212, 175, 103, 0.15);
+}
+.map-card iframe {
+  width: 100%;
+  height: 240px;
+  border: none;
+  filter: saturate(0.9) contrast(1.05);
+}
+
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem 5rem;
+  border-top: 1px solid var(--gold-soft);
+  opacity: 0.75;
+  font-size: 0.82rem;
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+  z-index: 90;
+  text-decoration: none;
+  font-size: 1.75rem;
+  transition: transform 0.25s var(--ease-out);
+}
+.wa-float:hover { transform: scale(1.06); }
+
+[data-i18n] { transition: opacity 0.2s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 960px) {
+  header {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'tools brand nav cta';
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .header-tools { grid-area: tools; }
+  header .brand {
+    grid-area: brand;
+    justify-self: start;
+    min-width: 0;
+    max-width: min(260px, 34vw);
+  }
+  header nav {
+    grid-area: nav;
+    justify-self: center;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .cta-head {
+    grid-area: cta;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 959px) {
+  header nav {
+    order: 10;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-ocean" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<a href="https://wa.me/966502955500" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<header>
+  <div class="header-tools">
+    <div class="lang-master" id="lang-master" data-active="ar" role="group" aria-label="اختيار اللغة · Language">
+      <span class="lang-thumb" aria-hidden="true"></span>
+      <button type="button" class="lang-btn" id="btn-ar" data-lang="ar" aria-pressed="true">
+        <span class="lang-btn-label" dir="rtl">العربية</span>
+      </button>
+      <button type="button" class="lang-btn" id="btn-en" data-lang="en" aria-pressed="false">
+        <span class="lang-btn-label">EN</span>
+      </button>
+    </div>
+  </div>
+  <a class="brand" href="#top">
+    <img src="logo.png" width="52" height="52" alt="Al Murjan Seafood logo">
+    <span>Al Murjan Seafood</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
+      <li><a href="#menu" data-i18n="nav_menu">القائمة</a></li>
+      <li><a href="#gallery" data-i18n="nav_gallery">الأجواء</a></li>
+      <li><a href="#reviews" data-i18n="nav_reviews">آراء الضيوف</a></li>
+      <li><a href="#hours" data-i18n="nav_hours">الأوقات</a></li>
+      <li><a href="#locations" data-i18n="nav_locations">المواقع</a></li>
+    </ul>
+  </nav>
+  <a class="cta-head" href="tel:+966535922200" data-i18n="nav_call">اتصل · Call</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <span class="tagline" data-i18n="hero_tag">جدة · البحر الأحمر · منذ 2020</span>
+      <h1 data-i18n="hero_title">مأكولات بحرية تختارها بنفسك — بطابع السعودية الدافئ</h1>
+      <p class="sub" data-i18n="hero_sub">سمك طازج يومياً، طرق طهي تحبها أنت، وأجواء عائلية راقية في حي المرجان وأبورق الرغامة.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/966502955500" target="_blank" rel="noopener" data-i18n="hero_wa">احجز عبر واتساب</a>
+        <a class="btn-ghost" href="#menu" data-i18n="hero_menu">استعرض القائمة</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-visual-inner">
+        <img src="hero.jpg" alt="أطباق من مطعم المرجان للمأكولات البحرية في جدة" width="768" height="877">
+      </div>
+    </div>
+  </section>
+
+  <div class="wave-cap" aria-hidden="true"></div>
+
+  <section class="stats reveal" aria-label="Statistics">
+    <div class="stat-card"><strong>46+</strong><span data-i18n="stat_dishes">طبق مميز</span></div>
+    <div class="stat-card"><strong>10</strong><span data-i18n="stat_chefs">طهاة محترفون</span></div>
+    <div class="stat-card"><strong>3k+</strong><span data-i18n="stat_guests">ضيوف سعداء</span></div>
+    <div class="stat-card"><strong>87%</strong><span data-i18n="stat_fresh">مكونات مختارة بعناية</span></div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="section-head">
+      <h2 data-i18n="about_h">قصتنا</h2>
+      <p data-i18n="about_p">انطلقنا في 2020 برغبة بسيطة: تقديم أفضل ما في البحر بطريقة صادقة — تختار السمكة، نطبخها كما تحب، في جوّ يشبه بيتكم الكبير قرب البحر الأحمر.</p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-head reveal">
+      <h2 data-i18n="menu_h">لمحات من القائمة</h2>
+      <p data-i18n="menu_p">أسعار تشيرية من القائمة الحالية على الموقع الرسمي — قد تتغير حسب الفرع والموسم.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card reveal"><img src="salmon.jpg" alt="Salmon bechamel" loading="lazy"><div class="meta"><h3 data-i18n="dish_salmon">سلمون بشاميل</h3><span class="price">26 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="squid.jpg" alt="Squid with rice" loading="lazy"><div class="meta"><h3 data-i18n="dish_squid">حبار مع أرز</h3><span class="price">28 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="paella.jpg" alt="Paella" loading="lazy"><div class="meta"><h3 data-i18n="dish_paella">بايـلا إسبانية</h3><span class="price">130 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="lobster.jpg" alt="Lobster bechamel" loading="lazy"><div class="meta"><h3 data-i18n="dish_lobster">استاكوزا بشاميل بالجبن</h3><span class="price">190 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="soup.jpg" alt="Seafood soup" loading="lazy"><div class="meta"><h3 data-i18n="dish_soup">شوربة مأكولات بحرية</h3><span class="price">12 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="tagine.jpg" alt="Tagine" loading="lazy"><div class="meta"><h3 data-i18n="dish_tagine">طاجن بحمر</h3><span class="price">—</span></div></article>
+      <article class="menu-card reveal"><img src="mandhi.jpg" alt="Seafood mandi" loading="lazy"><div class="meta"><h3 data-i18n="dish_mandhi">مندي مأكولات بحرية</h3><span class="price">450 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="soup-cream.jpg" alt="Seafood soup cream" loading="lazy"><div class="meta"><h3 data-i18n="dish_cream">شوربة بالكريمة</h3><span class="price">35 ﷼</span></div></article>
+      <article class="menu-card reveal"><img src="curry.jpg" alt="Fillet curry" loading="lazy"><div class="meta"><h3 data-i18n="dish_curry">فيليه كاري</h3><span class="price">39 ﷼</span></div></article>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-head reveal">
+      <h2 data-i18n="gallery_h">لمسة من أجواء المطعم</h2>
+      <p data-i18n="gallery_p">إضاءة هادئة، تفاصيل بحرية، وجلسات تناسب العائلة والمناسبات الخاصة.</p>
+    </div>
+    <div class="gallery-mosaic reveal">
+      <figure><img src="gallery-1.jpg" alt="Restaurant atmosphere 1" loading="lazy"></figure>
+      <figure><img src="gallery-2.jpg" alt="Restaurant atmosphere 2" loading="lazy"></figure>
+      <figure><img src="gallery-3.jpg" alt="Restaurant atmosphere 3" loading="lazy"></figure>
+      <figure><img src="gallery-4.jpg" alt="Restaurant atmosphere 4" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-head reveal">
+      <h2 data-i18n="reviews_h">آراء ضيوفنا</h2>
+      <p data-i18n="reviews_p">مقتطفات حقيقية من تقييمات الزوار كما ظهرت على الموقع الرسمي.</p>
+    </div>
+    <div class="reviews">
+      <blockquote class="review-card reveal"><div class="stars">★★★★★</div><p data-i18n="rev1">سمك شعور مقلي مع صيادية لذيذ جداً، الخدمة محترمة والمكان نظيف وفخم.</p><cite>Riyadh Dagh</cite></blockquote>
+      <blockquote class="review-card reveal"><div class="stars">★★★★★</div><p data-i18n="rev2">ممتاز للعائلات، الجلسات الأرضية خاصة، والحرّيد والكروس مشويين على أصولهم.</p><cite>Tom Jones</cite></blockquote>
+      <blockquote class="review-card reveal"><div class="stars">★★★★★</div><p data-i18n="rev3">جمبري البشاميل لذيذ، الأسعار معقولة مقارنة بالسوق، الأمانة في الطعام والنظافة.</p><cite>Sk Emon</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="section-head reveal">
+      <h2 data-i18n="hours_h">ساعات العمل</h2>
+      <p data-i18n="hours_note">قد تختلف الأوقات في العطل — للتأكيد اتصل أو راسلنا على واتساب.</p>
+    </div>
+    <div class="hours-grid reveal">
+      <div><span data-i18n="d1">الاثنين</span><span>11:00 — 14:00</span></div>
+      <div><span data-i18n="d2">الثلاثاء</span><span>11:00 — 14:00</span></div>
+      <div><span data-i18n="d3">الأربعاء</span><span>11:00 — 17:00</span></div>
+      <div><span data-i18n="d4">الخميس</span><span>11:00 — 14:00</span></div>
+      <div><span data-i18n="d5">الجمعة</span><span>11:00 — 14:00</span></div>
+      <div><span data-i18n="d6">السبت</span><span>11:00 — 14:00</span></div>
+      <div><span data-i18n="d7">الأحد</span><span>11:00 — 14:00</span></div>
+    </div>
+  </section>
+
+  <section id="locations">
+    <div class="section-head reveal">
+      <h2 data-i18n="loc_h">فرعان في جدة</h2>
+      <p data-i18n="loc_p">حي المرجان بجوار قصر الملك عبدالله، وفرع أبورق الرغامة على طريق الملك عبدالله.</p>
+    </div>
+    <div class="maps-grid reveal">
+      <div class="map-card">
+        <h3 data-i18n="loc1_title">فرع المرجان</h3>
+        <iframe title="Al Murjan branch map" loading="lazy" src="https://maps.google.com/maps?q=AlMurjan%20Seafood%20Restaurant%2C%20Next%20to%20King%20Abdullah%27s%20Palace%D8%8C%206481%2C%20Al%20Murjan%2C%20Jeddah%2023715&amp;t=m&amp;z=16&amp;output=embed&amp;iwloc=near"></iframe>
+      </div>
+      <div class="map-card">
+        <h3 data-i18n="loc2_title">فرع أبورق الرغامة</h3>
+        <iframe title="Abruq Ar Rughamah branch map" loading="lazy" src="https://maps.google.com/maps?q=AlMurjan%20Seafood%20Restaurants%20Abruq%20Ar%20Rughamah%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D8%A7%D9%86%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%2C%2045%20King%20Abdallah%20Rd%2C%20Abruq%20Ar%20Rughamah%2C%20Jeddah%2022261&amp;t=m&amp;z=10&amp;output=embed&amp;iwloc=near"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer">© Al Murjan Seafood — صفحة عرض مستقلة للنشر السريع. المحتوى مستوحى من almurjanseafood.com</p>
+</footer>
+
+<script>
+(function () {
+  var STR = {
+    ar: {
+      nav_about:'من نحن', nav_menu:'القائمة', nav_gallery:'الأجواء', nav_reviews:'آراء الضيوف', nav_hours:'الأوقات', nav_locations:'المواقع', nav_call:'اتصل · Call',
+      hero_tag:'جدة · البحر الأحمر · منذ 2020',
+      hero_title:'مأكولات بحرية تختارها بنفسك — بطابع السعودية الدافئ',
+      hero_sub:'سمك طازج يومياً، طرق طهي تحبها أنت، وأجواء عائلية راقية في حي المرجان وأبورق الرغامة.',
+      hero_wa:'احجز عبر واتساب', hero_menu:'استعرض القائمة',
+      stat_dishes:'طبق مميز', stat_chefs:'طهاة محترفون', stat_guests:'ضيوف سعداء', stat_fresh:'مكونات مختارة بعناية',
+      about_h:'قصتنا',
+      about_p:'انطلقنا في 2020 برغبة بسيطة: تقديم أفضل ما في البحر بطريقة صادقة — تختار السمكة، نطبخها كما تحب، في جوّ يشبه بيتكم الكبير قرب البحر الأحمر.',
+      menu_h:'لمحات من القائمة',
+      menu_p:'أسعار تشيرية من القائمة الحالية على الموقع الرسمي — قد تتغير حسب الفرع والموسم.',
+      dish_salmon:'سلمون بشاميل', dish_squid:'حبار مع أرز', dish_paella:'بايـلا إسبانية', dish_lobster:'استاكوزا بشاميل بالجبن',
+      dish_soup:'شوربة مأكولات بحرية', dish_tagine:'طاجن بحمر', dish_mandhi:'مندي مأكولات بحرية', dish_cream:'شوربة بالكريمة', dish_curry:'فيليه كاري',
+      gallery_h:'لمسة من أجواء المطعم',
+      gallery_p:'إضاءة هادئة، تفاصيل بحرية، وجلسات تناسب العائلة والمناسبات الخاصة.',
+      reviews_h:'آراء ضيوفنا',
+      reviews_p:'مقتطفات حقيقية من تقييمات الزوار كما ظهرت على الموقع الرسمي.',
+      rev1:'سمك شعور مقلي مع صيادية لذيذ جداً، الخدمة محترمة والمكان نظيف وفخم.',
+      rev2:'ممتاز للعائلات، الجلسات الأرضية خاصة، والحرّيد والكروس مشويين على أصولهم.',
+      rev3:'جمبري البشاميل لذيذ، الأسعار معقولة مقارنة بالسوق، الأمانة في الطعام والنظافة.',
+      hours_h:'ساعات العمل',
+      hours_note:'قد تختلف الأوقات في العطل — للتأكيد اتصل أو راسلنا على واتساب.',
+      d1:'الاثنين', d2:'الثلاثاء', d3:'الأربعاء', d4:'الخميس', d5:'الجمعة', d6:'السبت', d7:'الأحد',
+      loc_h:'فرعان في جدة',
+      loc_p:'حي المرجان بجوار قصر الملك عبدالله، وفرع أبورق الرغامة على طريق الملك عبدالله.',
+      loc1_title:'فرع المرجان', loc2_title:'فرع أبورق الرغامة',
+      footer:'© Al Murjan Seafood — صفحة عرض مستقلة للنشر السريع. المحتوى مستوحى من almurjanseafood.com'
+    },
+    en: {
+      nav_about:'About', nav_menu:'Menu', nav_gallery:'Atmosphere', nav_reviews:'Reviews', nav_hours:'Hours', nav_locations:'Locations', nav_call:'Call',
+      hero_tag:'Jeddah · Red Sea · Est. 2020',
+      hero_title:'Seafood you choose yourself — choreographed with Saudi warmth',
+      hero_sub:'Fresh catch daily, cooked your way, family-friendly dining in Al Murjan & Abruq Ar Rughamah.',
+      hero_wa:'Book on WhatsApp', hero_menu:'Browse dishes',
+      stat_dishes:'Signature plates', stat_chefs:'Professional chefs', stat_guests:'Happy guests', stat_fresh:'Curated ingredients',
+      about_h:'Our story',
+      about_p:'Since 2020 we\'ve kept it simple: honest seafood — pick your fish, pick your style — hospitality that feels like home by the Red Sea.',
+      menu_h:'Menu highlights',
+      menu_p:'Prices mirror the live menu on the official site and may vary by branch or season.',
+      dish_salmon:'Salmon bechamel', dish_squid:'Squid meal & rice', dish_paella:'Spanish paella', dish_lobster:'Lobster cheese bechamel',
+      dish_soup:'Seafood soup', dish_tagine:'Homar tagine', dish_mandhi:'Seafood mandi (5 P)', dish_cream:'Seafood soup with cream', dish_curry:'Fillet curry',
+      gallery_h:'A glimpse inside',
+      gallery_p:'Soft lighting, maritime textures, seating suited for families and celebrations.',
+      reviews_h:'Guest voices',
+      reviews_p:'Short quotes adapted from real reviews published on the restaurant website.',
+      rev1:'Crispy Sha\'oor fish with delicious sayadiyah — respectful staff, elegant clean venue.',
+      rev2:'Perfect for families; private floor seating; grilled hareed & karoo delivered expertly.',
+      rev3:'Shrimp bechamel hits different — fair pricing versus exploitative peers; taste & cleanliness on point.',
+      hours_h:'Opening hours',
+      hours_note:'Holiday hours may differ — WhatsApp or call to confirm.',
+      d1:'Monday', d2:'Tuesday', d3:'Wednesday', d4:'Thursday', d5:'Friday', d6:'Saturday', d7:'Sunday',
+      loc_h:'Two Jeddah branches',
+      loc_p:'Al Murjan district beside King Abdullah Palace, plus King Abdullah Road in Abruq Ar Rughamah.',
+      loc1_title:'Al Murjan branch', loc2_title:'Abruq Ar Rughamah branch',
+      footer:'© Al Murjan Seafood — standalone showcase page for fast static hosting. Inspired by almurjanseafood.com'
+    }
+  };
+
+  function applyLang(lang) {
+    var master = document.getElementById('lang-master');
+    if (!master) return;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ar';
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.body.classList.toggle('en-active', lang === 'en');
+    master.setAttribute('data-active', lang);
+    document.getElementById('btn-ar').setAttribute('aria-pressed', lang === 'ar');
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (STR[lang] && STR[lang][key]) el.textContent = STR[lang][key];
+    });
+    try { localStorage.setItem('almurjan-lang', lang); } catch (e) {}
+  }
+
+  function flashLangSwitch() {
+    var master = document.getElementById('lang-master');
+    if (!master) return;
+    master.classList.add('is-switching');
+    clearTimeout(window.__langShineT);
+    window.__langShineT = setTimeout(function () {
+      master.classList.remove('is-switching');
+    }, 380);
+  }
+
+  document.getElementById('btn-ar').addEventListener('click', function () {
+    flashLangSwitch();
+    applyLang('ar');
+  });
+  document.getElementById('btn-en').addEventListener('click', function () {
+    flashLangSwitch();
+    applyLang('en');
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('almurjan-lang'); } catch (e) {}
+  applyLang(saved === 'en' ? 'en' : 'ar');
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
